@@ -51,14 +51,14 @@ export function Sidebar() {
   }
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-sidebar border-r border-sidebar-border flex flex-col">
+    <aside className="fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-slate-200 flex flex-col">
       {/* Logo */}
-      <div className="h-14 flex items-center px-4 border-b border-sidebar-border">
+      <div className="h-14 flex items-center px-4 border-b border-slate-200">
         <Link href="/dashboard" className="flex items-center gap-2">
           <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
             <span className="text-white font-bold text-sm">L</span>
           </div>
-          <span className="text-lg font-semibold text-sidebar-foreground">Loopency</span>
+          <span className="text-lg font-semibold text-slate-900">Loopency</span>
         </Link>
       </div>
 
@@ -78,8 +78,8 @@ export function Sidebar() {
                     className={cn(
                       "flex items-center gap-3 px-3 py-2 rounded-lg text-sm transition-colors",
                       active
-                        ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                        : "text-sidebar-foreground hover:bg-sidebar-accent"
+                        ? "bg-blue-50 text-blue-700 font-medium"
+                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                     )}
                   >
                     <Icon className="w-5 h-5 flex-shrink-0" />
@@ -96,8 +96,8 @@ export function Sidebar() {
                   className={cn(
                     "flex items-center justify-between w-full px-3 py-2 rounded-lg text-sm transition-colors",
                     active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground font-medium"
-                      : "text-sidebar-foreground hover:bg-sidebar-accent"
+                      ? "bg-blue-50 text-blue-700 font-medium"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                   )}
                 >
                   <div className="flex items-center gap-3">
@@ -122,8 +122,8 @@ export function Sidebar() {
                             className={cn(
                               "flex items-center gap-2 px-3 py-1.5 rounded-md text-sm transition-colors",
                               childActive
-                                ? "bg-sidebar-primary text-sidebar-primary-foreground font-medium"
-                                : "text-sidebar-foreground hover:bg-sidebar-accent"
+                                ? "bg-blue-600 text-white font-medium"
+                                : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                             )}
                           >
                             <ChildIcon className="w-4 h-4 flex-shrink-0" />
@@ -141,14 +141,14 @@ export function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="p-3 border-t border-sidebar-border">
+      <div className="p-3 border-t border-slate-200">
         <div className="flex items-center gap-3 px-3 py-2">
           <div className="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center text-white text-sm font-medium">
             JD
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-sidebar-foreground truncate">John Doe</p>
-            <p className="text-xs text-sidebar-foreground/60 truncate">john@loopency.com</p>
+            <p className="text-sm font-medium text-slate-900 truncate">John Doe</p>
+            <p className="text-xs text-slate-500 truncate">john@loopency.com</p>
           </div>
         </div>
       </div>

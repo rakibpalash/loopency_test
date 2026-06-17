@@ -12,16 +12,16 @@ interface KPICardProps {
 
 export function KPICard({ title, value, change, changeType, icon }: KPICardProps) {
   return (
-    <Card>
+    <Card className="border-slate-200">
       <CardContent className="p-4 lg:p-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary/10 rounded-lg">
+            <div className="p-2 bg-blue-50 rounded-lg">
               {icon}
             </div>
             <div>
-              <p className="text-sm text-muted-foreground">{title}</p>
-              <p className="text-2xl font-bold">{value}</p>
+              <p className="text-sm text-slate-500">{title}</p>
+              <p className="text-2xl font-bold text-slate-900">{value}</p>
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ export function KPICard({ title, value, change, changeType, icon }: KPICardProps
             <ArrowDownRight className="w-4 h-4 text-red-600" />
           )}
           {changeType === "neutral" && (
-            <Minus className="w-4 h-4 text-muted-foreground" />
+            <Minus className="w-4 h-4 text-slate-400" />
           )}
           <span
             className={cn(
@@ -44,7 +44,7 @@ export function KPICard({ title, value, change, changeType, icon }: KPICardProps
           >
             {change}
           </span>
-          <span className="text-sm text-muted-foreground">vs last month</span>
+          <span className="text-sm text-slate-400">vs last month</span>
         </div>
       </CardContent>
     </Card>
