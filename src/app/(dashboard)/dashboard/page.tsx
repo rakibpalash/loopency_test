@@ -1,8 +1,13 @@
+"use client"
+
+import { useState } from "react"
+import Link from "next/link"
 import { KPICard } from "@/components/dashboard/kpi-card"
 import { ActivityFeed } from "@/components/dashboard/activity-feed"
 import { DataTable } from "@/components/dashboard/data-table"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Badge } from "@/components/ui/badge"
 import {
   DollarSign,
   TrendingUp,
@@ -10,6 +15,9 @@ import {
   Wallet,
   Percent,
   Plus,
+  Sparkles,
+  X,
+  ArrowRight,
 } from "lucide-react"
 import {
   mockKPICards,
@@ -38,9 +46,62 @@ const leaderboardColumns = [
   { key: "winRate", header: "Win Rate", render: (value: unknown) => `${value}%` },
 ]
 
+const setupSteps = [
+  { title: "Complete profile", done: true },
+  { title: "Invite team", done: false },
+  { title: "Create project", done: false },
+  { title: "Configure billing", done: false },
+  { title: "Explore integrations", done: false },
+]
+
 export default function DashboardPage() {
+  const [showBanner, setShowBanner] = useState(true)
+  const completedSteps = setupSteps.filter((s) => s.done).length
+
   return (
     <div className="space-y-6">
+      {showBanner && (
+        <div className="bg-gradient-to-r from-blue-600 to-blue-500 rounded-xl p-4 text-white">
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center shrink-0">
+                <Sparkles className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold mb-1">Get Started with Loopency</h3>
+                <p className="text-sm text-blue-100 mb-3">
+                  Complete {setupSteps.length - completedSteps} more step{setupSteps.length - completedSteps > 1 ? "s" : ""} to unlock the full experience
+                </p>
+                <div className="flex items-center gap-2 flex-wrap">
+                  {setupSteps.map((step, i) => (
+                    <div key={i} className="flex items-center gap-1 text-xs">
+                      {step.done ? (
+                        <span className="w-4 h-4 bg-green-400 rounded-full flex items-center justify-center">
+                          <span className="text-white text-[10px]">✓</span>
+                        </span>
+                      ) : (
+                        <span className="w-4 h-4 bg-white/20 rounded-full" />
+                      )}
+                      <span className={step.done ? "text-blue-100 line-through" : "text-white"}>{step.title}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <Link href="/get-started">
+                <Button size="sm" className="bg-white text-blue-600 hover:bg-blue-50">
+                  Continue Setup <ArrowRight className="ml-1 h-3 w-3" />
+                </Button>
+              </Link>
+              <button onClick={() => setShowBanner(false)} className="text-blue-200 hover:text-white p-1">
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>

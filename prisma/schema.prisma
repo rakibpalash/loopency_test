@@ -16,10 +16,16 @@ model Organization {
   industry    String?
   size        String?
   address     String?
+  state       String?
+  country     String   @default("US")
   currency    String   @default("USD")
   timezone    String   @default("UTC")
+  language    String   @default("English")
   dateFormat  String   @default("MM/DD/YYYY")
   fiscalYearEnd String @default("12-31")
+  gstRegistered Boolean @default(false)
+  onboardingCompleted Boolean @default(false)
+  enabledModules String[]
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
